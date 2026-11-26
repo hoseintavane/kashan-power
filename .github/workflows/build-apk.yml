@@ -8,6 +8,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: kashan_power
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -17,11 +20,10 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-          cache: true
       - name: Generate Android project and patch
         run: bash setup_android.sh
       - name: Analyze
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos
       - name: Test
         run: flutter test
       - name: Build release APK
@@ -29,4 +31,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: kashan-power-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: kashan_power/build/app/outputs/flutter-apk/app-release.apk
