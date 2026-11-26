@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'dart:math';
-
+import 'dart:typed_data';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -102,7 +102,7 @@ class Security {
   static String hash(String password, String salt) {
     var d = utf8.encode('$salt:$password');
     for (var i = 0; i < 3000; i++) {
-      d = sha256.convert(d).bytes;
+      d = Uint8List.fromList(sha256.convert(d).bytes);
     }
     return base64UrlEncode(d);
   }
